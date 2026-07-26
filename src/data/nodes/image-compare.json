@@ -1,0 +1,26 @@
+{
+  "id": "image-compare",
+  "category": "Utilities",
+  "name": "Image Compare",
+  "description": "Side-by-side or slider comparison of two images.",
+  "icon": "layers",
+  "color": "gray",
+  "tags": ["utility", "image", "compare"],
+  "inputs": [
+    { "name": "Image A", "type": "image" },
+    { "name": "Image B", "type": "image" }
+  ],
+  "outputs": [],
+  "properties": [
+    {
+      "key": "mode",
+      "type": "dropdown",
+      "label": "Mode",
+      "defaultValue": "slider",
+      "options": [
+        { "label": "Slider", "value": "slider" },
+        { "label": "Side by Side", "value": "side-by-side" }
+      ]
+    }
+  ]
+}

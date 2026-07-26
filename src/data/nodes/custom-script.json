@@ -1,0 +1,20 @@
+{
+  "id": "custom-script",
+  "category": "Custom",
+  "name": "Custom Script",
+  "description": "Placeholder for a user-defined plugin node running custom logic.",
+  "icon": "braces",
+  "color": "gray",
+  "tags": ["custom", "plugin", "script"],
+  "inputs": [{ "name": "Input", "type": "unknown" }],
+  "outputs": [{ "name": "Output", "type": "unknown" }],
+  "properties": [
+    {
+      "key": "script",
+      "type": "textarea",
+      "label": "Script",
+      "placeholder": "// custom logic placeholder",
+      "defaultValue": ""
+    }
+  ]
+}

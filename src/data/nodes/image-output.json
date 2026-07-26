@@ -1,0 +1,12 @@
+{
+  "id": "image-output",
+  "category": "Output",
+  "name": "Image Output",
+  "description": "Terminal node that displays the final generated image.",
+  "icon": "image",
+  "color": "gray",
+  "tags": ["output", "image"],
+  "inputs": [{ "name": "Image", "type": "image" }],
+  "outputs": [],
+  "properties": []
+}

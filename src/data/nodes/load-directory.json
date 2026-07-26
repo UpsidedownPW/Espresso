@@ -1,0 +1,20 @@
+{
+  "id": "load-directory",
+  "category": "Files",
+  "name": "Load Directory",
+  "description": "Reference a directory of files as a batch input source.",
+  "icon": "layers",
+  "color": "yellow",
+  "tags": ["files", "directory", "batch"],
+  "inputs": [],
+  "outputs": [{ "name": "Directory", "type": "directory" }],
+  "properties": [
+    {
+      "key": "path",
+      "type": "text",
+      "label": "Path",
+      "placeholder": "/path/to/folder",
+      "defaultValue": ""
+    }
+  ]
+}

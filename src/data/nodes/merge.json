@@ -1,0 +1,15 @@
+{
+  "id": "merge",
+  "category": "Logic",
+  "name": "Merge",
+  "description": "Combine multiple inputs into a single output stream.",
+  "icon": "merge",
+  "color": "amber",
+  "tags": ["logic", "merge", "combine"],
+  "inputs": [
+    { "name": "Input A", "type": "unknown" },
+    { "name": "Input B", "type": "unknown" }
+  ],
+  "outputs": [{ "name": "Output", "type": "unknown" }],
+  "properties": []
+}

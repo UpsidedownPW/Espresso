@@ -1,0 +1,20 @@
+{
+  "id": "input-prompt",
+  "category": "Prompt",
+  "name": "Input Prompt",
+  "description": "A user-editable text prompt that feeds downstream nodes.",
+  "icon": "prompt",
+  "color": "blue",
+  "tags": ["prompt", "text", "input"],
+  "inputs": [],
+  "outputs": [{ "name": "Prompt", "type": "prompt" }],
+  "properties": [
+    {
+      "key": "prompt",
+      "type": "textarea",
+      "label": "Prompt",
+      "placeholder": "Describe what you want to generate...",
+      "defaultValue": ""
+    }
+  ]
+}

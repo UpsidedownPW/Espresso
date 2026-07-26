@@ -1,0 +1,32 @@
+{
+  "id": "upscaler",
+  "category": "Image",
+  "name": "Upscaler",
+  "description": "Upscale an image to a higher resolution.",
+  "icon": "layers",
+  "color": "teal",
+  "tags": ["image", "upscale", "enhance"],
+  "inputs": [{ "name": "Image", "type": "image" }],
+  "outputs": [{ "name": "Image", "type": "image" }],
+  "properties": [
+    {
+      "key": "scale",
+      "type": "dropdown",
+      "label": "Scale Factor",
+      "defaultValue": "2x",
+      "options": [
+        { "label": "2x", "value": "2x" },
+        { "label": "4x", "value": "4x" }
+      ]
+    },
+    {
+      "key": "denoise",
+      "type": "slider",
+      "label": "Denoise",
+      "defaultValue": 0.3,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ]
+}

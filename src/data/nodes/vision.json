@@ -1,0 +1,32 @@
+{
+  "id": "vision",
+  "category": "Vision",
+  "name": "Vision",
+  "description": "Analyze an image with a vision-language model and answer questions about it.",
+  "icon": "eye",
+  "color": "cyan",
+  "tags": ["vision", "analyze", "image"],
+  "inputs": [
+    { "name": "Image", "type": "image" },
+    { "name": "Prompt", "type": "text" }
+  ],
+  "outputs": [{ "name": "Text", "type": "text" }],
+  "properties": [
+    {
+      "key": "prompt",
+      "type": "textarea",
+      "label": "Prompt",
+      "placeholder": "What's in this image?",
+      "defaultValue": ""
+    },
+    {
+      "key": "confidence",
+      "type": "slider",
+      "label": "Confidence Threshold",
+      "defaultValue": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ]
+}

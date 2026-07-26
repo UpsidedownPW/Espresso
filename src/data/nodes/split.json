@@ -1,0 +1,15 @@
+{
+  "id": "split",
+  "category": "Logic",
+  "name": "Split",
+  "description": "Fan a single input out to multiple downstream branches.",
+  "icon": "split",
+  "color": "amber",
+  "tags": ["logic", "split", "fan-out"],
+  "inputs": [{ "name": "Input", "type": "unknown" }],
+  "outputs": [
+    { "name": "Output A", "type": "unknown" },
+    { "name": "Output B", "type": "unknown" }
+  ],
+  "properties": []
+}

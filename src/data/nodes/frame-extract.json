@@ -1,0 +1,20 @@
+{
+  "id": "frame-extract",
+  "category": "Video",
+  "name": "Frame Extract",
+  "description": "Extract a single frame from a video at a given timestamp.",
+  "icon": "scissors",
+  "color": "pink",
+  "tags": ["video", "frame", "extract"],
+  "inputs": [{ "name": "Video", "type": "video" }],
+  "outputs": [{ "name": "Image", "type": "image" }],
+  "properties": [
+    {
+      "key": "timestamp",
+      "type": "text",
+      "label": "Timestamp",
+      "placeholder": "00:00:00",
+      "defaultValue": "00:00:00"
+    }
+  ]
+}

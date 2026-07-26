@@ -1,0 +1,45 @@
+{
+  "id": "video-generator",
+  "category": "Video",
+  "name": "Video Generator",
+  "description": "Generate a short video clip from a text prompt.",
+  "icon": "video",
+  "color": "pink",
+  "tags": ["video", "generate"],
+  "inputs": [
+    { "name": "Prompt", "type": "text" },
+    { "name": "Reference Image", "type": "image" }
+  ],
+  "outputs": [{ "name": "Video", "type": "video" }],
+  "properties": [
+    {
+      "key": "prompt",
+      "type": "textarea",
+      "label": "Prompt",
+      "placeholder": "Describe the video...",
+      "defaultValue": ""
+    },
+    {
+      "key": "duration",
+      "type": "dropdown",
+      "label": "Duration",
+      "defaultValue": "4s",
+      "options": [
+        { "label": "4 seconds", "value": "4s" },
+        { "label": "8 seconds", "value": "8s" },
+        { "label": "16 seconds", "value": "16s" }
+      ]
+    },
+    {
+      "key": "fps",
+      "type": "dropdown",
+      "label": "FPS",
+      "defaultValue": "24",
+      "options": [
+        { "label": "24 fps", "value": "24" },
+        { "label": "30 fps", "value": "30" },
+        { "label": "60 fps", "value": "60" }
+      ]
+    }
+  ]
+}

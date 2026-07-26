@@ -1,0 +1,53 @@
+{
+  "id": "stable-diffusion",
+  "category": "Image",
+  "name": "Stable Diffusion",
+  "description": "Generate images locally or via API using Stable Diffusion.",
+  "icon": "wand",
+  "color": "purple",
+  "tags": ["image", "generate", "diffusion", "open-source"],
+  "inputs": [
+    { "name": "Prompt", "type": "text" },
+    { "name": "Negative Prompt", "type": "text" },
+    { "name": "Reference Image", "type": "image" }
+  ],
+  "outputs": [{ "name": "Image", "type": "image" }],
+  "properties": [
+    {
+      "key": "checkpoint",
+      "type": "dropdown",
+      "label": "Checkpoint",
+      "defaultValue": "sdxl-1.0",
+      "options": [
+        { "label": "SDXL 1.0", "value": "sdxl-1.0" },
+        { "label": "SD 3.5", "value": "sd-3.5" },
+        { "label": "SD 1.5", "value": "sd-1.5" }
+      ]
+    },
+    {
+      "key": "cfgScale",
+      "type": "slider",
+      "label": "CFG Scale",
+      "defaultValue": 7,
+      "min": 1,
+      "max": 20,
+      "step": 0.5
+    },
+    {
+      "key": "steps",
+      "type": "slider",
+      "label": "Steps",
+      "defaultValue": 25,
+      "min": 1,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "seed",
+      "type": "text",
+      "label": "Seed",
+      "placeholder": "Random",
+      "defaultValue": ""
+    }
+  ]
+}

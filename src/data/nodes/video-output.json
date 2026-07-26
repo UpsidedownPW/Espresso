@@ -1,0 +1,12 @@
+{
+  "id": "video-output",
+  "category": "Output",
+  "name": "Video Output",
+  "description": "Terminal node that displays the final generated video.",
+  "icon": "monitor-play",
+  "color": "gray",
+  "tags": ["output", "video"],
+  "inputs": [{ "name": "Video", "type": "video" }],
+  "outputs": [],
+  "properties": []
+}

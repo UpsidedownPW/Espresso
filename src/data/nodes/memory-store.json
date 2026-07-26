@@ -1,0 +1,29 @@
+{
+  "id": "memory-store",
+  "category": "Memory",
+  "name": "Memory Store",
+  "description": "Persist embeddings or context across workflow runs.",
+  "icon": "layers",
+  "color": "teal",
+  "tags": ["memory", "embedding", "context"],
+  "inputs": [{ "name": "Embedding", "type": "embedding" }],
+  "outputs": [{ "name": "Embedding", "type": "embedding" }],
+  "properties": [
+    {
+      "key": "namespace",
+      "type": "text",
+      "label": "Namespace",
+      "placeholder": "default",
+      "defaultValue": "default"
+    },
+    {
+      "key": "topK",
+      "type": "number",
+      "label": "Top K",
+      "defaultValue": 5,
+      "min": 1,
+      "max": 100,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "image-sequence",
+  "category": "Video",
+  "name": "Image Sequence",
+  "description": "Assemble a sequence of images into a video clip.",
+  "icon": "images",
+  "color": "pink",
+  "tags": ["video", "image", "sequence"],
+  "inputs": [{ "name": "Images", "type": "image" }],
+  "outputs": [{ "name": "Video", "type": "video" }],
+  "properties": [
+    {
+      "key": "fps",
+      "type": "number",
+      "label": "FPS",
+      "defaultValue": 24,
+      "min": 1,
+      "max": 120,
+      "step": 1
+    }
+  ]
+}

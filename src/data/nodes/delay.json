@@ -1,0 +1,22 @@
+{
+  "id": "delay",
+  "category": "Utilities",
+  "name": "Delay",
+  "description": "Introduce a fixed delay before passing data downstream.",
+  "icon": "timer",
+  "color": "gray",
+  "tags": ["utility", "delay", "timing"],
+  "inputs": [{ "name": "Input", "type": "unknown" }],
+  "outputs": [{ "name": "Output", "type": "unknown" }],
+  "properties": [
+    {
+      "key": "durationMs",
+      "type": "number",
+      "label": "Duration (ms)",
+      "defaultValue": 1000,
+      "min": 0,
+      "max": 60000,
+      "step": 100
+    }
+  ]
+}

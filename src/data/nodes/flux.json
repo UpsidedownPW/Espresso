@@ -1,0 +1,50 @@
+{
+  "id": "flux",
+  "category": "Image",
+  "name": "Flux",
+  "description": "Generate high-fidelity images using the Flux diffusion model.",
+  "icon": "wand-2",
+  "color": "purple",
+  "tags": ["image", "generate", "diffusion"],
+  "inputs": [
+    { "name": "Prompt", "type": "text" },
+    { "name": "Reference Image", "type": "image" }
+  ],
+  "outputs": [{ "name": "Image", "type": "image" }],
+  "properties": [
+    {
+      "key": "prompt",
+      "type": "textarea",
+      "label": "Prompt",
+      "placeholder": "Describe the image...",
+      "defaultValue": ""
+    },
+    {
+      "key": "model",
+      "type": "dropdown",
+      "label": "Variant",
+      "defaultValue": "flux-pro",
+      "options": [
+        { "label": "Flux Pro", "value": "flux-pro" },
+        { "label": "Flux Dev", "value": "flux-dev" },
+        { "label": "Flux Schnell", "value": "flux-schnell" }
+      ]
+    },
+    {
+      "key": "steps",
+      "type": "slider",
+      "label": "Steps",
+      "defaultValue": 28,
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "seed",
+      "type": "text",
+      "label": "Seed",
+      "placeholder": "Random",
+      "defaultValue": ""
+    }
+  ]
+}

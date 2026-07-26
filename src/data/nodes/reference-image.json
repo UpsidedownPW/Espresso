@@ -1,0 +1,19 @@
+{
+  "id": "reference-image",
+  "category": "Image",
+  "name": "Reference Image",
+  "description": "Supplies a reference image to guide downstream generation nodes.",
+  "icon": "image",
+  "color": "purple",
+  "tags": ["image", "input", "reference"],
+  "inputs": [],
+  "outputs": [{ "name": "Image", "type": "image" }],
+  "properties": [
+    {
+      "key": "image",
+      "type": "file",
+      "label": "Image File",
+      "defaultValue": ""
+    }
+  ]
+}

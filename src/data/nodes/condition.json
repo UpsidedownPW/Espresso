@@ -1,0 +1,26 @@
+{
+  "id": "condition",
+  "category": "Logic",
+  "name": "Condition",
+  "description": "Route data down one of two branches based on a boolean condition.",
+  "icon": "git-branch",
+  "color": "amber",
+  "tags": ["logic", "branch", "if"],
+  "inputs": [
+    { "name": "Value", "type": "unknown" },
+    { "name": "Condition", "type": "boolean" }
+  ],
+  "outputs": [
+    { "name": "True", "type": "unknown" },
+    { "name": "False", "type": "unknown" }
+  ],
+  "properties": [
+    {
+      "key": "expression",
+      "type": "text",
+      "label": "Expression",
+      "placeholder": "value > 0",
+      "defaultValue": ""
+    }
+  ]
+}

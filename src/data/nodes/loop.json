@@ -1,0 +1,22 @@
+{
+  "id": "loop",
+  "category": "Logic",
+  "name": "Loop",
+  "description": "Repeat the connected subgraph a fixed number of times or over a list.",
+  "icon": "repeat",
+  "color": "amber",
+  "tags": ["logic", "loop", "iterate"],
+  "inputs": [{ "name": "Input", "type": "unknown" }],
+  "outputs": [{ "name": "Output", "type": "unknown" }],
+  "properties": [
+    {
+      "key": "iterations",
+      "type": "number",
+      "label": "Iterations",
+      "defaultValue": 3,
+      "min": 1,
+      "max": 1000,
+      "step": 1
+    }
+  ]
+}

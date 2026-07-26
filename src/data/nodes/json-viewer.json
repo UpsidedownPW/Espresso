@@ -1,0 +1,19 @@
+{
+  "id": "json-viewer",
+  "category": "Data",
+  "name": "JSON Viewer",
+  "description": "Pretty-print and inspect JSON data flowing through the graph.",
+  "icon": "file-json",
+  "color": "yellow",
+  "tags": ["data", "json", "debug"],
+  "inputs": [{ "name": "JSON", "type": "json" }],
+  "outputs": [{ "name": "JSON", "type": "json" }],
+  "properties": [
+    {
+      "key": "collapsed",
+      "type": "toggle",
+      "label": "Collapse by Default",
+      "defaultValue": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "load-image",
+  "category": "Input",
+  "name": "Load Image",
+  "description": "Load an image file from disk as a workflow input.",
+  "icon": "image-plus",
+  "color": "blue",
+  "tags": ["input", "image", "upload"],
+  "inputs": [],
+  "outputs": [{ "name": "Image", "type": "image" }],
+  "properties": [
+    {
+      "key": "file",
+      "type": "file",
+      "label": "Image File",
+      "defaultValue": ""
+    }
+  ]
+}

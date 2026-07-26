@@ -1,0 +1,28 @@
+{
+  "id": "mask",
+  "category": "Image",
+  "name": "Mask",
+  "description": "Paint or generate a mask for inpainting and selective edits.",
+  "icon": "shapes",
+  "color": "gray",
+  "tags": ["image", "mask", "inpainting"],
+  "inputs": [{ "name": "Image", "type": "image" }],
+  "outputs": [{ "name": "Mask", "type": "mask" }],
+  "properties": [
+    {
+      "key": "feather",
+      "type": "slider",
+      "label": "Feather",
+      "defaultValue": 4,
+      "min": 0,
+      "max": 64,
+      "step": 1
+    },
+    {
+      "key": "invert",
+      "type": "toggle",
+      "label": "Invert Mask",
+      "defaultValue": false
+    }
+  ]
+}

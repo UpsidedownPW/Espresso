@@ -1,0 +1,20 @@
+{
+  "id": "system-prompt",
+  "category": "Prompt",
+  "name": "System Prompt",
+  "description": "Defines system-level instructions and persona for a language model.",
+  "icon": "system-prompt",
+  "color": "indigo",
+  "tags": ["prompt", "system", "instructions"],
+  "inputs": [],
+  "outputs": [{ "name": "System Prompt", "type": "prompt" }],
+  "properties": [
+    {
+      "key": "systemPrompt",
+      "type": "textarea",
+      "label": "System Prompt",
+      "placeholder": "You are a helpful assistant...",
+      "defaultValue": ""
+    }
+  ]
+}

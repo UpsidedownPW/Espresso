@@ -1,0 +1,12 @@
+{
+  "id": "text-output",
+  "category": "Output",
+  "name": "Text Output",
+  "description": "Terminal node that displays final text output of the workflow.",
+  "icon": "type",
+  "color": "gray",
+  "tags": ["output", "text"],
+  "inputs": [{ "name": "Text", "type": "text" }],
+  "outputs": [],
+  "properties": []
+}
