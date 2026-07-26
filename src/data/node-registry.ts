@@ -19,6 +19,7 @@ export function getNodeDefinition(id: string): NodeDefinition | undefined {
 export const NODE_CATEGORIES: string[] = [
   'Prompt',
   'Language Models',
+  'HUB',
   'Image',
   'Video',
   'Audio',

@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-hub365-marketing-toolkit-communication-map",
+  "category": "HUB",
+  "name": "Search Hub365 Marketing Toolkit Communication Map",
+  "description": "Searches the Perkins&Will Marketing Toolkit location and general info/contact data.",
+  "icon": "search",
+  "color": "blue",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches the Perkins&Will Marketing Toolkit location and general info/contact data."
+    }
+  ]
+}

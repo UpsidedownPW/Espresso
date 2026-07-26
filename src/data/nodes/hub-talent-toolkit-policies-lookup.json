@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-policies-lookup",
+  "category": "HUB",
+  "name": "Talent Toolkit Policies Lookup",
+  "description": "Perkins&Will's company policy information.",
+  "icon": "users",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Perkins&Will's company policy information."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-digital-practice-area-sync",
+  "category": "HUB",
+  "name": "Search Digital Practice Area Sync",
+  "description": "Semantic/full-text search over AreaSync documentation. Call this for any question about AreaSync setup, usage, troubleshooting, concepts, or reference material. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available.",
+  "icon": "search",
+  "color": "cyan",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic/full-text search over AreaSync documentation. Call this for any question about AreaSync setup, usage, troubleshooting, concepts, or reference material. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available."
+    }
+  ]
+}

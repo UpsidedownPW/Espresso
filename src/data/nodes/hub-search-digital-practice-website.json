@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-digital-practice-website",
+  "category": "HUB",
+  "name": "Search Digital Practice Website",
+  "description": "Semantic/full-text search over Perkins&Will Digital Practice website articles, blog posts, portfolio items, and project showcase content. Call this for Digital Practice news, updates, event recaps, blog posts, service/capability pages, or portfolio/project examples. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available.",
+  "icon": "search",
+  "color": "cyan",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic/full-text search over Perkins&Will Digital Practice website articles, blog posts, portfolio items, and project showcase content. Call this for Digital Practice news, updates, event recaps, blog posts, service/capability pages, or portfolio/project examples. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available."
+    }
+  ]
+}

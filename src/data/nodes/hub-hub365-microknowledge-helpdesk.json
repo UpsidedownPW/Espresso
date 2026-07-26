@@ -1,0 +1,32 @@
+{
+  "id": "hub-hub365-microknowledge-helpdesk",
+  "category": "HUB",
+  "name": "Hub365 Microknowledge Helpdesk",
+  "description": "Helpdesk Microknowledge.",
+  "icon": "plug",
+  "color": "gray",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Helpdesk Microknowledge."
+    }
+  ]
+}

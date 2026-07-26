@@ -1,0 +1,32 @@
+{
+  "id": "hub-get-hub365-opportunity",
+  "category": "HUB",
+  "name": "Get Hub365 Opportunity",
+  "description": "Fetches full detail for a single opportunity. Uses hub365_opportunities, hub365_people, hub365_studios, hub365_practices, hub365_milestones, hub365_goals.",
+  "icon": "database",
+  "color": "cyan",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Fetches full detail for a single opportunity. Uses hub365_opportunities, hub365_people, hub365_studios, hub365_practices, hub365_milestones, hub365_goals."
+    }
+  ]
+}

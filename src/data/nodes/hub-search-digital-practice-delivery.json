@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-digital-practice-delivery",
+  "category": "HUB",
+  "name": "Search Digital Practice Delivery",
+  "description": "Semantic/full-text search over Perkins&Will Digital Delivery content, including the Project Delivery Manual, Revit step-by-step guides, Revit Playbook best practices, SHL project phase guidance, BIM guidelines, QA/QC, contracts, CCA, submittals, bidding, and closeout procedures. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available.",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic/full-text search over Perkins&Will Digital Delivery content, including the Project Delivery Manual, Revit step-by-step guides, Revit Playbook best practices, SHL project phase guidance, BIM guidelines, QA/QC, contracts, CCA, submittals, bidding, and closeout procedures. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available."
+    }
+  ]
+}

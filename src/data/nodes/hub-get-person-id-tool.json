@@ -1,0 +1,32 @@
+{
+  "id": "hub-get-person-id-tool",
+  "category": "HUB",
+  "name": "Get person id tool",
+  "description": "Get person details by person id from ask_people_full_data datastore.",
+  "icon": "users",
+  "color": "indigo",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Get person details by person id from ask_people_full_data datastore."
+    }
+  ]
+}

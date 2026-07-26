@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-hub365-contact",
+  "category": "HUB",
+  "name": "Search Hub365 Contact",
+  "description": "Searches for a contact person by name. Uses hub365_contacts, hub365_people.",
+  "icon": "users",
+  "color": "indigo",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches for a contact person by name. Uses hub365_contacts, hub365_people."
+    }
+  ]
+}

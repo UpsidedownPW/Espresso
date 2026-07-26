@@ -1,0 +1,32 @@
+{
+  "id": "hub-recommend-hub365-fee-and-schedule-comparables",
+  "category": "HUB",
+  "name": "Recommend Hub365 Fee and Schedule Comparables",
+  "description": "Finds and scores comparable Hub365 project/opportunity records for fee and schedule recommendations. Read-only; does not create or modify Hub records.",
+  "icon": "sparkles",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Finds and scores comparable Hub365 project/opportunity records for fee and schedule recommendations. Read-only; does not create or modify Hub records."
+    }
+  ]
+}

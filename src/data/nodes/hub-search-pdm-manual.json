@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-pdm-manual",
+  "category": "HUB",
+  "name": "Search PDM Manual",
+  "description": "Semantic search over PDM knowledge. Uses pdm_manual.",
+  "icon": "search",
+  "color": "gray",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic search over PDM knowledge. Uses pdm_manual."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hub-research-articles-journals-tool",
+  "category": "HUB",
+  "name": "Research articles journals tool",
+  "description": "Perform vector search against the articles and journals data by specifying the user's query. Datastores: 1. research_toolkit_static_data 2. research_toolkit_articles_journals 3. research_toolkit_additional_files",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Perform vector search against the articles and journals data by specifying the user's query. Datastores: 1. research_toolkit_static_data 2. research_toolkit_articles_journals 3. research_toolkit_additional_files"
+    }
+  ]
+}

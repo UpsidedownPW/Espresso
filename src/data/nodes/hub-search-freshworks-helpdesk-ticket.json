@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-freshworks-helpdesk-ticket",
+  "category": "HUB",
+  "name": "Search Freshworks Helpdesk Ticket",
+  "description": "Freshworks Helpdesk ticket-related data.",
+  "icon": "search",
+  "color": "red",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Freshworks Helpdesk ticket-related data."
+    }
+  ]
+}

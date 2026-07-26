@@ -1,0 +1,32 @@
+{
+  "id": "hub-analyze-hub365-pipeline",
+  "category": "HUB",
+  "name": "Analyze Hub365 Pipeline",
+  "description": "Runs aggregated analytics on pipeline data using named templates. Uses hub365_opportunities, hub365_people, hub365_studios, hub365_practices.",
+  "icon": "sparkles",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Runs aggregated analytics on pipeline data using named templates. Uses hub365_opportunities, hub365_people, hub365_studios, hub365_practices."
+    }
+  ]
+}

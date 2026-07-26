@@ -1,0 +1,32 @@
+{
+  "id": "hub-recommend-hub365-pipeline-people",
+  "category": "HUB",
+  "name": "Recommend Hub365 Pipeline People",
+  "description": "Recommends active Perkins&Will people for a pipeline opportunity by finding similar Hub365 opportunities and scoring team members who worked on those opportunities. Read-only; does not assign people or modify Hub365.",
+  "icon": "users",
+  "color": "blue",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Recommends active Perkins&Will people for a pipeline opportunity by finding similar Hub365 opportunities and scoring team members who worked on those opportunities. Read-only; does not assign people or modify Hub365."
+    }
+  ]
+}

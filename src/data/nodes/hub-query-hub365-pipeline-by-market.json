@@ -1,0 +1,32 @@
+{
+  "id": "hub-query-hub365-pipeline-by-market",
+  "category": "HUB",
+  "name": "Query Hub365 Pipeline by Market",
+  "description": "Searches and summarizes Hub365 pipeline opportunities with reliable market/program/sector filtering using Hub365 reference IDs. Read-only; does not create or modify Hub records.",
+  "icon": "search",
+  "color": "red",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches and summarizes Hub365 pipeline opportunities with reliable market/program/sector filtering using Hub365 reference IDs. Read-only; does not create or modify Hub records."
+    }
+  ]
+}

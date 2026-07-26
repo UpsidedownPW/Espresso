@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-digital-practice-video-guides",
+  "category": "HUB",
+  "name": "Search Digital Practice Video Guides",
+  "description": "Semantic/full-text search over Perkins&Will Digital Practice video guide transcripts and training/demo videos. Always call this on every substantive Digital Practice question before answering. Read-only. Returns ranked video transcript excerpts with title, URL/source metadata, timestamp fields when available, and snippets.",
+  "icon": "search",
+  "color": "indigo",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic/full-text search over Perkins&Will Digital Practice video guide transcripts and training/demo videos. Always call this on every substantive Digital Practice question before answering. Read-only. Returns ranked video transcript excerpts with title, URL/source metadata, timestamp fields when available, and snippets."
+    }
+  ]
+}

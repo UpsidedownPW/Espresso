@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-hub365-talent-toolkit-resource",
+  "category": "HUB",
+  "name": "Search Hub365 Talent Toolkit Resource",
+  "description": "Retrieve resource-related data from Perkins&Will's Hub365 Talent Toolkit.",
+  "icon": "users",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Retrieve resource-related data from Perkins&Will's Hub365 Talent Toolkit."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-learning-resource-file",
+  "category": "HUB",
+  "name": "Talent Toolkit Learning Resource File",
+  "description": "Perkins&Will's Hub365 Talent Toolkit resource files-related data.",
+  "icon": "users",
+  "color": "indigo",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Perkins&Will's Hub365 Talent Toolkit resource files-related data."
+    }
+  ]
+}

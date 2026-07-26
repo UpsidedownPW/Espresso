@@ -1,0 +1,32 @@
+{
+  "id": "hub-marketing-toolkit-lookup",
+  "category": "HUB",
+  "name": "Marketing Toolkit Lookup",
+  "description": "Searches the Perkins&Will Marketing Toolkit General documentation. Call this for read-only Marketing Toolkit questions about collateral, templates, brand resources, pursuit materials, tools, training, and source/location details.",
+  "icon": "plug",
+  "color": "indigo",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches the Perkins&Will Marketing Toolkit General documentation. Call this for read-only Marketing Toolkit questions about collateral, templates, brand resources, pursuit materials, tools, training, and source/location details."
+    }
+  ]
+}

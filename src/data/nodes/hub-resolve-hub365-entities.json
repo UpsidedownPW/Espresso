@@ -1,0 +1,32 @@
+{
+  "id": "hub-resolve-hub365-entities",
+  "category": "HUB",
+  "name": "Resolve Hub365 Entities",
+  "description": "Translates human-readable names into MongoDB ObjectIds. Uses hub365_people, hub365_studios, hub365_practices.",
+  "icon": "shapes",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Translates human-readable names into MongoDB ObjectIds. Uses hub365_people, hub365_studios, hub365_practices."
+    }
+  ]
+}

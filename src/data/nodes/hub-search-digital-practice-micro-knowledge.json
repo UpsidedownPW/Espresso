@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-digital-practice-micro-knowledge",
+  "category": "HUB",
+  "name": "Search Digital Practice Micro Knowledge",
+  "description": "Semantic/full-text search over Hub365 MicroKnowledge short-form how-to guides and cards. Call this for concise how-to guidance, quick workflow cards, and practical software/platform steps. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available.",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic/full-text search over Hub365 MicroKnowledge short-form how-to guides and cards. Call this for concise how-to guidance, quick workflow cards, and practical software/platform steps. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available."
+    }
+  ]
+}

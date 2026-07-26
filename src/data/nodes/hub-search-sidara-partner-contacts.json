@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-sidara-partner-contacts",
+  "category": "HUB",
+  "name": "Search Sidara Partner Contacts",
+  "description": "Searches office and contact records across Sidara partner companies. Uses sidara_compass.",
+  "icon": "users",
+  "color": "gray",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches office and contact records across Sidara partner companies. Uses sidara_compass."
+    }
+  ]
+}

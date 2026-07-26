@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-benefits-lookup",
+  "category": "HUB",
+  "name": "Talent Toolkit Benefits Lookup",
+  "description": "Hub365 Talent Toolkit benefits-related data.",
+  "icon": "users",
+  "color": "indigo",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Hub365 Talent Toolkit benefits-related data."
+    }
+  ]
+}

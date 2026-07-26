@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-lookup",
+  "category": "HUB",
+  "name": "talent_toolkit_lookup",
+  "description": "Perkins&Will's Hub365 Talent Toolkit lookup for searching global Talent Toolkit data.",
+  "icon": "users",
+  "color": "blue",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Perkins&Will's Hub365 Talent Toolkit lookup for searching global Talent Toolkit data."
+    }
+  ]
+}

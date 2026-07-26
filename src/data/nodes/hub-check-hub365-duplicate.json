@@ -1,0 +1,32 @@
+{
+  "id": "hub-check-hub365-duplicate",
+  "category": "HUB",
+  "name": "Check Hub365 Duplicate",
+  "description": "Checks for an existing opportunity with similar name/client. Uses hub365_opportunities.",
+  "icon": "shapes",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Checks for an existing opportunity with similar name/client. Uses hub365_opportunities."
+    }
+  ]
+}

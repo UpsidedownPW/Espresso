@@ -1,0 +1,32 @@
+{
+  "id": "hub-ask-people-basic",
+  "category": "HUB",
+  "name": "Ask people basic",
+  "description": "Search active person's basic details by person's name from ask_people_basic datastore.",
+  "icon": "users",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Search active person's basic details by person's name from ask_people_basic datastore."
+    }
+  ]
+}

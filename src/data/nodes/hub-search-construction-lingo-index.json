@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-construction-lingo-index",
+  "category": "HUB",
+  "name": "Search Construction_lingo_index",
+  "description": "Search abbreviations for common construction and architecture lingo.",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Search abbreviations for common construction and architecture lingo."
+    }
+  ]
+}

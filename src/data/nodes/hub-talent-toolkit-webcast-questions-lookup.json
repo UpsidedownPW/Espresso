@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-webcast-questions-lookup",
+  "category": "HUB",
+  "name": "Talent Toolkit Webcast Questions Lookup",
+  "description": "Perkins&Will's webcast questions-related information.",
+  "icon": "users",
+  "color": "gray",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Perkins&Will's webcast questions-related information."
+    }
+  ]
+}

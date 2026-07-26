@@ -1,0 +1,32 @@
+{
+  "id": "hub-freshworks-helpdesk-data",
+  "category": "HUB",
+  "name": "Freshworks Helpdesk Data",
+  "description": "Retrieve data related to articles, assets, and tickets stored in Freshworks Helpdesk, as well as Hub365 MicroKnowledge data.",
+  "icon": "plug",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Retrieve data related to articles, assets, and tickets stored in Freshworks Helpdesk, as well as Hub365 MicroKnowledge data."
+    }
+  ]
+}

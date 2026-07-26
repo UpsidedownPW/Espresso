@@ -1,0 +1,32 @@
+{
+  "id": "hub-get-person-information",
+  "category": "HUB",
+  "name": "Get Person Information",
+  "description": "Get information about a person (employee) from Hub365 People data.",
+  "icon": "users",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Get information about a person (employee) from Hub365 People data."
+    }
+  ]
+}

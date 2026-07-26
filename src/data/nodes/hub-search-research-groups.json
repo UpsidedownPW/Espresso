@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-research-groups",
+  "category": "HUB",
+  "name": "Search Research Groups",
+  "description": "Search if a person belongs to a particular group by specifying the name and group_name, or list the persons belonging to a particular group by specifying the group_name. Datastores: ask_research_research_groups.",
+  "icon": "search",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Search if a person belongs to a particular group by specifying the name and group_name, or list the persons belonging to a particular group by specifying the group_name. Datastores: ask_research_research_groups."
+    }
+  ]
+}

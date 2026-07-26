@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-hub365-marketing-toolkit-general-file",
+  "category": "HUB",
+  "name": "Search Hub365 Marketing Toolkit General File",
+  "description": "Searches the Perkins&Will Marketing Toolkit General documentation related files data.",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches the Perkins&Will Marketing Toolkit General documentation related files data."
+    }
+  ]
+}

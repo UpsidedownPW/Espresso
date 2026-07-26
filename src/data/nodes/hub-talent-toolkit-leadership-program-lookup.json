@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-leadership-program-lookup",
+  "category": "HUB",
+  "name": "Talent Toolkit Leadership Program Lookup",
+  "description": "Retrieve leadership-related data from Perkins&Will's Hub365 Talent Toolkit.",
+  "icon": "users",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Retrieve leadership-related data from Perkins&Will's Hub365 Talent Toolkit."
+    }
+  ]
+}

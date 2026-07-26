@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-hub365-talent-toolkit-resource-file",
+  "category": "HUB",
+  "name": "Search Hub365 Talent Toolkit Resource File",
+  "description": "Search documents in talent_toolkit_resource_file_v2.",
+  "icon": "users",
+  "color": "blue",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Search documents in talent_toolkit_resource_file_v2."
+    }
+  ]
+}

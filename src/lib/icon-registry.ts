@@ -29,6 +29,10 @@ import {
   Braces,
   Shapes,
   HelpCircle,
+  Search,
+  Database,
+  Users,
+  Plug,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -62,6 +66,10 @@ export const ICON_REGISTRY: Record<string, LucideIcon> = {
   'scan-face': ScanFace,
   braces: Braces,
   shapes: Shapes,
+  search: Search,
+  database: Database,
+  users: Users,
+  plug: Plug,
 }
 
 export function getIcon(name: string | undefined): LucideIcon {

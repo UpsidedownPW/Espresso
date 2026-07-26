@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-hub365-opportunities",
+  "category": "HUB",
+  "name": "Search Hub365 Opportunities",
+  "description": "Searches and filters pipeline opportunity records. Uses hub365_opportunities, hub365_studios, hub365_practices.",
+  "icon": "search",
+  "color": "blue",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches and filters pipeline opportunity records. Uses hub365_opportunities, hub365_studios, hub365_practices."
+    }
+  ]
+}

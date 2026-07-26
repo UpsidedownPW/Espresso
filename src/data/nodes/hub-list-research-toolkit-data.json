@@ -1,0 +1,32 @@
+{
+  "id": "hub-list-research-toolkit-data",
+  "category": "HUB",
+  "name": "List Research toolkit data",
+  "description": "List all research articles and journals of a particular person by specifying the person_id. Datastores: 1. research_toolkit_static_data, 2. research_toolkit_articles_journals, 3. research_toolkit_additional_files",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "List all research articles and journals of a particular person by specifying the person_id. Datastores: 1. research_toolkit_static_data, 2. research_toolkit_articles_journals, 3. research_toolkit_additional_files"
+    }
+  ]
+}

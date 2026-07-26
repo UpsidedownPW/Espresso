@@ -1,0 +1,32 @@
+{
+  "id": "hub-get-chunks-of-one-article",
+  "category": "HUB",
+  "name": "Get chunks of one article",
+  "description": "Get all the chunks of one particular article or journal by specifying the file_id. Datastores: research_toolkit_static_data, research_toolkit_articles_journals.",
+  "icon": "database",
+  "color": "red",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Get all the chunks of one particular article or journal by specifying the file_id. Datastores: research_toolkit_static_data, research_toolkit_articles_journals."
+    }
+  ]
+}

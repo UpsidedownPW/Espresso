@@ -1,0 +1,32 @@
+{
+  "id": "hub-talent-toolkit-job-description",
+  "category": "HUB",
+  "name": "Talent Toolkit Job Description",
+  "description": "Retrieve job description-related data from Perkins&Will's Hub365 Talent Toolkit.",
+  "icon": "users",
+  "color": "gray",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Retrieve job description-related data from Perkins&Will's Hub365 Talent Toolkit."
+    }
+  ]
+}

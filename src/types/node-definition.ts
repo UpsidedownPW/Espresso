@@ -46,6 +46,7 @@ export interface PropertyDefinition {
 export type NodeCategory =
   | 'Prompt'
   | 'Language Models'
+  | 'HUB'
   | 'Image'
   | 'Video'
   | 'Audio'

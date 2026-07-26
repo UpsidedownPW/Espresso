@@ -1,0 +1,32 @@
+{
+  "id": "hub-query-hub365-pipeline",
+  "category": "HUB",
+  "name": "Query Hub365 Pipeline",
+  "description": "Searches and summarizes Hub365 pipeline opportunities. Call this for read-only questions about pipeline opportunities, markets/programs/sectors, stages, clients, locations, services, proposal dates, revenue/NSR, probability, or recent updates. Read-only; does not create or modify Hub records.",
+  "icon": "search",
+  "color": "green",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Searches and summarizes Hub365 pipeline opportunities. Call this for read-only questions about pipeline opportunities, markets/programs/sectors, stages, clients, locations, services, proposal dates, revenue/NSR, probability, or recent updates. Read-only; does not create or modify Hub records."
+    }
+  ]
+}

@@ -23,7 +23,7 @@ function matches(def: (typeof NODE_DEFINITIONS)[number], query: string) {
 export function NodeLibraryPanel() {
   const [query, setQuery] = useState('')
   const [collapsedCategories, setCollapsedCategories] = useState<Set<string>>(
-    new Set(),
+    () => new Set(NODE_CATEGORIES),
   )
 
   const grouped = useMemo(() => {
@@ -49,10 +49,14 @@ export function NodeLibraryPanel() {
           />
         </div>
       </div>
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-0.5 p-2">
           {grouped.map(({ category, defs }) => {
-            const isCollapsed = collapsedCategories.has(category)
+            // While actively searching, force categories open so matches are
+            // visible regardless of their collapsed state.
+            const isCollapsed = query.trim()
+              ? false
+              : collapsedCategories.has(category)
             return (
               <Collapsible
                 key={category}

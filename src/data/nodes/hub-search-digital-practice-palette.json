@@ -1,0 +1,32 @@
+{
+  "id": "hub-search-digital-practice-palette",
+  "category": "HUB",
+  "name": "Search Digital Practice Palette",
+  "description": "Semantic/full-text search over Perkins&Will Palette design strategy cards from Hub365 Palette. Call this for design strategy, Palette cards, sustainability strategy, certifications, and Rhino/Grasshopper workflow questions. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available.",
+  "icon": "search",
+  "color": "purple",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Semantic/full-text search over Perkins&Will Palette design strategy cards from Hub365 Palette. Call this for design strategy, Palette cards, sustainability strategy, certifications, and Rhino/Grasshopper workflow questions. Read-only. Returns ranked source excerpts with title, URL/source metadata, and snippets when available."
+    }
+  ]
+}

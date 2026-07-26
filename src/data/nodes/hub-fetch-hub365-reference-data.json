@@ -1,0 +1,32 @@
+{
+  "id": "hub-fetch-hub365-reference-data",
+  "category": "HUB",
+  "name": "Fetch Hub365 Reference Data",
+  "description": "Fetches all reference lists for opportunity form population. Uses hub365_practices, hub365_disciplines, hub365_states, hub365_countries, hub365_currencies, hub365_scopes, hub365_programs, hub365_keywords, hub365_install_settings.",
+  "icon": "database",
+  "color": "gray",
+  "tags": [
+    "hub",
+    "internal-tool"
+  ],
+  "inputs": [
+    {
+      "name": "Query",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Result",
+      "type": "json"
+    }
+  ],
+  "properties": [
+    {
+      "key": "details",
+      "type": "textarea",
+      "label": "Details",
+      "defaultValue": "Fetches all reference lists for opportunity form population. Uses hub365_practices, hub365_disciplines, hub365_states, hub365_countries, hub365_currencies, hub365_scopes, hub365_programs, hub365_keywords, hub365_install_settings."
+    }
+  ]
+}
