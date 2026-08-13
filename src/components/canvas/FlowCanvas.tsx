@@ -90,6 +90,7 @@ export function FlowCanvas() {
         flowY: flowPos.y,
         kind: 'node',
         nodeId: node.id,
+        nodeType: node.type,
       })
     },
     [screenToFlowPosition, selectOnly],

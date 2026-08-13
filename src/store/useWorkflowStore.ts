@@ -42,6 +42,23 @@ function cloneSnapshot(nodes: FlowNode[], edges: FlowEdge[]): HistorySnapshot {
   }
 }
 
+// When a group node is deleted, its children would otherwise keep a
+// parentId pointing at nothing and a position that's meaningless without
+// the parent's frame of reference — convert them back to absolute
+// positions and detach them instead.
+function detachOrphans(nodes: FlowNode[], removedIds: Set<string>): FlowNode[] {
+  const removedById = new Map(nodes.filter((n) => removedIds.has(n.id)).map((n) => [n.id, n]))
+  return nodes.map((n) => {
+    if (!n.parentId || !removedIds.has(n.parentId)) return n
+    const parentPos = removedById.get(n.parentId)?.position ?? { x: 0, y: 0 }
+    const { parentId: _parentId, ...rest } = n
+    return {
+      ...rest,
+      position: { x: n.position.x + parentPos.x, y: n.position.y + parentPos.y },
+    }
+  })
+}
+
 interface WorkflowState {
   workflowName: string
   nodes: FlowNode[]
@@ -67,6 +84,7 @@ interface WorkflowState {
     kind: AnnotationKind,
     position: { x: number; y: number },
   ) => string
+  ungroupNode: (id: string) => void
 
   updateNodeData: (id: string, partial: Record<string, unknown>) => void
   setNodePropertyValue: (id: string, key: string, value: unknown) => void
@@ -141,7 +159,7 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
     get().commit()
     const sourceNode = get().nodes.find((n) => n.id === connection.source)
     let portType: string | undefined
-    if (sourceNode && sourceNode.type === 'dataNode') {
+    if (sourceNode && (sourceNode.type === 'dataNode' || sourceNode.type === 'veras')) {
       const def = getNodeDefinition(
         (sourceNode.data as WorkflowNodeData).definitionId,
       )
@@ -166,9 +184,13 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
   addNodeFromDefinition: (def, position) => {
     get().commit()
     const id = `node-${crypto.randomUUID()}`
+    // Veras needs a real browser-integration renderer (embedded iframe +
+    // postMessage), not the generic property-driven DataNode — same reason
+    // comment/stickyNote/group get their own node types.
+    const type = def.id === 'veras' ? 'veras' : 'dataNode'
     const node: FlowNode = {
       id,
-      type: 'dataNode',
+      type,
       position,
       data: {
         definitionId: def.id,
@@ -185,6 +207,60 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
   addAnnotationNode: (kind, position) => {
     get().commit()
     const id = `node-${crypto.randomUUID()}`
+
+    // Grouping a selection wraps it in a group node sized to fit, and
+    // parents the selected nodes to it (xyflow's parentId) so dragging the
+    // group moves them together — an empty group box otherwise, same as
+    // comment/sticky note.
+    if (kind === 'group') {
+      const selected = get().nodes.filter((n) => n.selected && !n.parentId)
+      if (selected.length > 0) {
+        const PADDING = 48
+        const TITLE_HEIGHT = 32
+        const DEFAULT_W = 260
+        const DEFAULT_H = 140
+        const bounds = selected.reduce(
+          (acc, n) => {
+            const w = n.measured?.width ?? n.width ?? DEFAULT_W
+            const h = n.measured?.height ?? n.height ?? DEFAULT_H
+            return {
+              minX: Math.min(acc.minX, n.position.x),
+              minY: Math.min(acc.minY, n.position.y),
+              maxX: Math.max(acc.maxX, n.position.x + w),
+              maxY: Math.max(acc.maxY, n.position.y + h),
+            }
+          },
+          { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity },
+        )
+        const groupPos = { x: bounds.minX - PADDING, y: bounds.minY - PADDING - TITLE_HEIGHT }
+        const groupNode: FlowNode = {
+          id,
+          type: 'group',
+          position: groupPos,
+          data: { kind: 'group', title: 'Group', color: 'blue' } satisfies GroupNodeData,
+          width: bounds.maxX - bounds.minX + PADDING * 2,
+          height: bounds.maxY - bounds.minY + PADDING * 2 + TITLE_HEIGHT,
+          zIndex: -1,
+        }
+        const selectedIds = new Set(selected.map((n) => n.id))
+        set((s) => ({
+          nodes: [
+            groupNode,
+            ...s.nodes.map((n) =>
+              selectedIds.has(n.id)
+                ? {
+                    ...n,
+                    parentId: id,
+                    position: { x: n.position.x - groupPos.x, y: n.position.y - groupPos.y },
+                  }
+                : n,
+            ),
+          ],
+        }))
+        return id
+      }
+    }
+
     let data: CommentNodeData | StickyNoteNodeData | GroupNodeData
     let type: string
     let size: { width: number; height: number }
@@ -212,6 +288,13 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
     }
     set((s) => ({ nodes: [...s.nodes, node] }))
     return id
+  },
+
+  ungroupNode: (id) => {
+    get().commit()
+    set((s) => ({
+      nodes: detachOrphans(s.nodes, new Set([id])).filter((n) => n.id !== id),
+    }))
   },
 
   updateNodeData: (id, partial) => {
@@ -275,7 +358,7 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
     if (selectedNodeIds.size === 0 && selectedEdgeIds.size === 0) return
     get().commit()
     set((s) => ({
-      nodes: s.nodes.filter((n) => !selectedNodeIds.has(n.id)),
+      nodes: detachOrphans(s.nodes, selectedNodeIds).filter((n) => !selectedNodeIds.has(n.id)),
       edges: s.edges.filter(
         (e) =>
           !selectedEdgeIds.has(e.id) &&
@@ -290,7 +373,7 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
     get().commit()
     const idSet = new Set(ids)
     set((s) => ({
-      nodes: s.nodes.filter((n) => !idSet.has(n.id)),
+      nodes: detachOrphans(s.nodes, idSet).filter((n) => !idSet.has(n.id)),
       edges: s.edges.filter(
         (e) => !idSet.has(e.source) && !idSet.has(e.target),
       ),

@@ -1,0 +1,16 @@
+{
+  "id": "veras",
+  "category": "Custom",
+  "name": "Veras",
+  "description": "Live AI rendering via EvolveLAB Veras. Wire an image in, open Veras, and it pulls that image through the embedded app.",
+  "icon": "plug",
+  "color": "cyan",
+  "tags": ["veras", "render", "integration", "iframe"],
+  "inputs": [
+    { "name": "Image", "type": "image" },
+    { "name": "Prompt", "type": "text" },
+    { "name": "Negative Prompt", "type": "text" }
+  ],
+  "outputs": [{ "name": "Render", "type": "image" }],
+  "properties": []
+}

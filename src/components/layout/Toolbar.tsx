@@ -27,6 +27,7 @@ import { Separator } from '@/components/ui/separator'
 import { Input } from '@/components/ui/input'
 import { ToolbarButton } from './ToolbarButton'
 import { OpenWorkflowDialog } from './OpenWorkflowDialog'
+import { ApiKeysPopover } from './ApiKeysPopover'
 import { useWorkflowStore } from '@/store/useWorkflowStore'
 import { useUIStore } from '@/store/useUIStore'
 import { saveWorkflowToStorage } from '@/lib/workflow-storage'
@@ -191,6 +192,7 @@ export function Toolbar({
         label="Toggle Theme"
         onClick={toggleTheme}
       />
+      <ApiKeysPopover />
 
       <div className="flex-1" />
 

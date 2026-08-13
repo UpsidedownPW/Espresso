@@ -1,22 +1,39 @@
-import { memo } from 'react'
+import { memo, useState } from 'react'
 import { motion } from 'framer-motion'
 import type { NodeProps } from '@xyflow/react'
-import { ChevronDown, ChevronUp, Ban, Clock, Hash, Image as ImageIcon } from 'lucide-react'
+import { ChevronDown, ChevronUp, Ban, Clock, Hash, Image as ImageIcon, Maximize2 } from 'lucide-react'
 import { useWorkflowStore } from '@/store/useWorkflowStore'
 import { getNodeDefinition } from '@/data/node-registry'
 import { getNodeColor } from '@/lib/node-colors'
 import { getIcon } from '@/lib/icon-registry'
 import { NODE_STATUS_META } from '@/lib/node-status'
+import { resolveWiredImage, resolveWiredText } from '@/lib/resolve-wired-input'
 import { PortHandle } from './PortHandle'
 import { PropertyControl } from './PropertyControl'
+import { FloatingPanel } from './FloatingPanel'
+import { AudioSpeakControl } from './AudioSpeakControl'
+import { GeminiRunner } from './GeminiRunner'
+import { TextLlmRunner } from './TextLlmRunner'
+import { GptImageRunner } from './GptImageRunner'
 import type { WorkflowNodeData } from '@/types/workflow'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+
+const DEFAULT_PREVIEW_SIZE = { width: 820, height: 760 }
 
 function DataNodeComponent({ id, data, selected }: NodeProps) {
   const d = data as unknown as WorkflowNodeData
   const setNodePropertyValue = useWorkflowStore((s) => s.setNodePropertyValue)
   const toggleNodeCollapsed = useWorkflowStore((s) => s.toggleNodeCollapsed)
+  // Only needed to resolve live image previews for wired input ports below —
+  // subscribing here means every dataNode re-renders on any graph change,
+  // which is fine at this app's scale but wouldn't scale to huge graphs.
+  const nodes = useWorkflowStore((s) => s.nodes)
+  const edges = useWorkflowStore((s) => s.edges)
+
+  const [expandedPort, setExpandedPort] = useState<string | null>(null)
+  const [previewPos, setPreviewPos] = useState({ x: 0, y: 0 })
+  const [previewSize, setPreviewSize] = useState(DEFAULT_PREVIEW_SIZE)
 
   const def = getNodeDefinition(d.definitionId)
   if (!def) {
@@ -27,6 +44,43 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
     )
   }
 
+  const imagePreviews = def.inputs
+    .filter((port) => port.type === 'image')
+    .map((port) => ({ port, image: resolveWiredImage(id, port.name, nodes, edges) }))
+    .filter((entry): entry is { port: (typeof def.inputs)[number]; image: NonNullable<ReturnType<typeof resolveWiredImage>> } =>
+      entry.image !== null,
+    )
+
+  const textPreviews = def.inputs
+    .filter((port) => port.type === 'text' || port.type === 'prompt')
+    .map((port) => ({ port, text: resolveWiredText(id, port.name, nodes, edges) }))
+    .filter((entry): entry is { port: (typeof def.inputs)[number]; text: string } => entry.text !== null)
+
+  // Real (non-mocked) TTS for any node with an audio output — see AudioSpeakControl.
+  const audioOutputPort = def.outputs.find((p) => p.type === 'audio')
+  const audioPromptPort = def.inputs.find((p) => p.type === 'text')
+  const wiredAudioPrompt =
+    audioOutputPort && audioPromptPort
+      ? resolveWiredText(id, audioPromptPort.name, nodes, edges)
+      : null
+
+  // Real Gemini API calls (text + vision) — see GeminiRunner.
+  const geminiDefId = def.id === 'gemini' || def.id === 'vision' ? def.id : null
+
+  // Real Claude/GPT API calls — see TextLlmRunner.
+  const textLlmProvider = def.id === 'claude' || def.id === 'gpt' ? def.id : null
+
+  // Real OpenAI image generation — see GptImageRunner.
+  const isGptImage = def.id === 'gpt-image'
+
+  function openPreview(portName: string) {
+    setPreviewSize(DEFAULT_PREVIEW_SIZE)
+    setPreviewPos({ x: Math.max(40, window.innerWidth / 2 - DEFAULT_PREVIEW_SIZE.width / 2), y: 60 })
+    setExpandedPort(portName)
+  }
+
+  const expandedImage = imagePreviews.find((p) => p.port.name === expandedPort)?.image
+
   const color = getNodeColor(d.color ?? def.color)
   const Icon = getIcon(d.icon ?? def.icon)
   const statusMeta = NODE_STATUS_META[d.status] ?? NODE_STATUS_META.ready
@@ -36,6 +90,7 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
   const name = d.name ?? def.name
 
   return (
+    <>
     <motion.div
       initial={false}
       whileHover={{ y: -1 }}
@@ -112,6 +167,50 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
             </div>
           )}
 
+          {/* Live previews for wired image inputs */}
+          {imagePreviews.length > 0 && (
+            <div className="space-y-2 px-3 py-2.5">
+              {imagePreviews.map(({ port, image }) => (
+                <button
+                  key={port.name}
+                  type="button"
+                  onClick={() => openPreview(port.name)}
+                  className="nodrag group relative block w-full overflow-hidden rounded-md border border-border/60"
+                >
+                  <img
+                    src={image.dataUrl}
+                    alt={image.name}
+                    className="h-24 w-full object-cover"
+                  />
+                  <span className="block truncate border-t border-border/60 bg-muted/40 px-2 py-1 text-[10px] text-muted-foreground">
+                    {def.inputs.filter((p) => p.type === 'image').length > 1
+                      ? `${port.name}: ${image.name}`
+                      : image.name}
+                  </span>
+                  <span className="absolute right-1 top-1 rounded bg-background/80 p-1 opacity-0 transition-opacity group-hover:opacity-100">
+                    <Maximize2 className="size-3" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Live previews for wired text/prompt inputs */}
+          {textPreviews.length > 0 && (
+            <div className="space-y-1 px-3 py-2.5">
+              <div className="space-y-1 rounded-md border border-border/60 bg-muted/30 p-1.5 text-[10px] text-muted-foreground">
+                {textPreviews.map(({ port, text }) => (
+                  <p key={port.name} className="line-clamp-3">
+                    {def.inputs.filter((p) => p.type === 'text' || p.type === 'prompt').length > 1 && (
+                      <span className="text-foreground/70">{port.name}: </span>
+                    )}
+                    {text}
+                  </p>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Properties */}
           {def.properties.length > 0 && (
             <div className="space-y-2.5 px-3 py-2.5">
@@ -123,6 +222,37 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
                   onChange={(value) => setNodePropertyValue(id, prop.key, value)}
                 />
               ))}
+            </div>
+          )}
+
+          {/* Real text-to-speech for audio-output nodes */}
+          {audioOutputPort && (
+            <div className="px-3 py-2.5">
+              <AudioSpeakControl
+                text={wiredAudioPrompt}
+                voice={typeof d.values?.voice === 'string' ? d.values.voice : undefined}
+              />
+            </div>
+          )}
+
+          {/* Real Gemini API calls (text + vision) */}
+          {geminiDefId && (
+            <div className="px-3 py-2.5">
+              <GeminiRunner nodeId={id} defId={geminiDefId} />
+            </div>
+          )}
+
+          {/* Real Claude/GPT API calls */}
+          {textLlmProvider && (
+            <div className="px-3 py-2.5">
+              <TextLlmRunner nodeId={id} provider={textLlmProvider} />
+            </div>
+          )}
+
+          {/* Real OpenAI image generation */}
+          {isGptImage && (
+            <div className="px-3 py-2.5">
+              <GptImageRunner nodeId={id} />
             </div>
           )}
 
@@ -153,6 +283,27 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
         </>
       )}
     </motion.div>
+    {expandedImage && (
+      <FloatingPanel
+        title={expandedImage.name}
+        position={previewPos}
+        size={previewSize}
+        onPositionChange={setPreviewPos}
+        onSizeChange={setPreviewSize}
+        onClose={() => setExpandedPort(null)}
+        minWidth={240}
+        minHeight={200}
+      >
+        <div className="flex size-full items-center justify-center bg-black/20 p-2">
+          <img
+            src={expandedImage.dataUrl}
+            alt={expandedImage.name}
+            className="max-h-full max-w-full object-contain"
+          />
+        </div>
+      </FloatingPanel>
+    )}
+    </>
   )
 }
 

@@ -16,13 +16,13 @@ export function InspectorPanel() {
 
   if (selectedNodes.length === 1 && selectedEdges.length === 0) {
     const node = selectedNodes[0]
-    title = node.type === 'dataNode' ? 'Node' : 'Annotation'
-    content =
-      node.type === 'dataNode' ? (
-        <NodeInspector node={node} />
-      ) : (
-        <AnnotationInspector node={node} />
-      )
+    const isDataDriven = node.type === 'dataNode' || node.type === 'veras'
+    title = isDataDriven ? 'Node' : 'Annotation'
+    content = isDataDriven ? (
+      <NodeInspector node={node} />
+    ) : (
+      <AnnotationInspector node={node} />
+    )
   } else if (selectedNodes.length > 1) {
     title = 'Multiple Nodes'
     content = (

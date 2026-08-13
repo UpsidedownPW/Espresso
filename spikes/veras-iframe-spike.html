@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Veras iframe spike (throwaway — not part of the app build)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; display: flex; height: 100vh; }
+  #left { width: 420px; flex: none; padding: 16px; box-sizing: border-box; border-right: 1px solid #ccc; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+  #right { flex: 1; display: flex; flex-direction: column; }
+  #verasFrame { flex: 1; border: 0; }
+  canvas { border: 1px solid #999; width: 100%; }
+  button { padding: 8px 12px; cursor: pointer; }
+  #log { flex: 1; overflow: auto; background: #111; color: #0f0; font: 11px/1.4 monospace; padding: 8px; white-space: pre-wrap; border-radius: 4px; }
+  .hint { font-size: 12px; color: #555; }
+</style>
+</head>
+<body>
+<div id="left">
+  <h2 style="margin:0">Veras iframe spike</h2>
+  <p class="hint">
+    Throwaway feasibility test — not wired into Espresso's store/nodes.
+    Proves out the postMessage handshake + image round-trip from
+    <code>https://veras.evolvelab.io</code>.
+  </p>
+
+  <canvas id="testImage" width="512" height="320"></canvas>
+  <p class="hint">Stand-in "upstream node output" — a fake image to hand to Veras when it asks.</p>
+
+  <button id="loadVeras">1. Load Veras iframe</button>
+  <button id="sendImageNow">2. Manually push image (getImage simulation)</button>
+
+  <div id="log"></div>
+</div>
+<div id="right">
+  <div id="frameHost" style="flex:1; display:flex;"></div>
+</div>
+
+<script>
+  const VERAS_ORIGIN = "https://veras.evolvelab.io";
+  const logEl = document.getElementById("log");
+  function log(dir, msg) {
+    const line = `[${new Date().toISOString().slice(11, 19)}] ${dir} ${JSON.stringify(msg)}`;
+    logEl.textContent += line + "\n";
+    logEl.scrollTop = logEl.scrollHeight;
+    console.log(line);
+  }
+
+  // Draw a placeholder "canvas output" so we have something real to send.
+  const canvas = document.getElementById("testImage");
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  grad.addColorStop(0, "#4f46e5");
+  grad.addColorStop(1, "#06b6d4");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#fff";
+  ctx.font = "24px sans-serif";
+  ctx.fillText("Espresso test viewport", 20, 50);
+
+  let verasWindow = null;
+
+  document.getElementById("loadVeras").addEventListener("click", () => {
+    const host = document.getElementById("frameHost");
+    host.innerHTML = "";
+    const iframe = document.createElement("iframe");
+    iframe.id = "verasFrame";
+    iframe.src = VERAS_ORIGIN;
+    host.appendChild(iframe);
+    verasWindow = iframe.contentWindow;
+    log("action", "iframe created, loading " + VERAS_ORIGIN);
+  });
+
+  document.getElementById("sendImageNow").addEventListener("click", () => {
+    if (!verasWindow) { log("error", "load the iframe first"); return; }
+    const imageString = canvas.toDataURL("image/png");
+    verasWindow.postMessage({ key: "imagePayload", data: imageString }, VERAS_ORIGIN);
+    log("send ->", { key: "imagePayload", data: "<base64 " + imageString.length + " chars>" });
+  });
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== VERAS_ORIGIN) {
+      log("ignored (origin=" + event.origin + ")", event.data);
+      return;
+    }
+    const msg = event.data;
+    log("recv <-", msg);
+
+    if (msg && msg.key === "registerAppRequest") {
+      const resp = { key: "registerAppResponse", data: "Espresso (spike)" };
+      event.source?.postMessage(resp, event.origin);
+      log("send ->", resp);
+    } else if (msg && msg.key === "getImage") {
+      const imageString = canvas.toDataURL("image/png");
+      const resp = { key: "imagePayload", data: imageString };
+      event.source?.postMessage(resp, event.origin);
+      log("send ->", { key: "imagePayload", data: "<base64 " + imageString.length + " chars>" });
+    }
+  }, false);
+</script>
+</body>
+</html>

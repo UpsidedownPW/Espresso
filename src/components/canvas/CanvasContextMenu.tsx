@@ -3,6 +3,7 @@ import {
   Plus,
   ClipboardPaste,
   Group as GroupIcon,
+  Ungroup as UngroupIcon,
   MessageCircle,
   StickyNote,
   Copy,
@@ -25,6 +26,7 @@ export interface ContextMenuState {
   flowY: number
   kind: 'pane' | 'node'
   nodeId?: string
+  nodeType?: string
 }
 
 interface MenuItemProps {
@@ -59,6 +61,7 @@ export function CanvasContextMenu({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const addAnnotationNode = useWorkflowStore((s) => s.addAnnotationNode)
+  const ungroupNode = useWorkflowStore((s) => s.ungroupNode)
   const pasteClipboard = useWorkflowStore((s) => s.pasteClipboard)
   const clipboard = useWorkflowStore((s) => s.clipboard)
   const duplicateNodes = useWorkflowStore((s) => s.duplicateNodes)
@@ -181,6 +184,16 @@ export function CanvasContextMenu({
               onClose()
             }}
           />
+          {menu.nodeType === 'group' && (
+            <MenuItem
+              icon={<UngroupIcon className="size-3.5" />}
+              label="Ungroup"
+              onClick={() => {
+                ungroupNode(menu.nodeId!)
+                onClose()
+              }}
+            />
+          )}
           <MenuItem
             icon={<ChevronsDownUp className="size-3.5" />}
             label="Collapse"

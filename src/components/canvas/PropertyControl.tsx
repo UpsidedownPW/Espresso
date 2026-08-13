@@ -21,6 +21,9 @@ interface PropertyControlProps {
   onChange: (value: unknown) => void
 }
 
+/** 'file' property values: legacy plain filename string, or name+data URL. */
+export type FileValue = string | { name: string; dataUrl: string } | undefined
+
 function estimateTokens(text: string): number {
   if (!text.trim()) return 0
   return Math.max(1, Math.round(text.trim().split(/\s+/).length * 1.3))
@@ -157,7 +160,11 @@ export function PropertyControl({
       )
     }
     case 'file': {
-      const fileName = typeof value === 'string' ? value : ''
+      const fileValue = value as FileValue
+      const fileName =
+        typeof fileValue === 'string' ? fileValue : (fileValue?.name ?? '')
+      const dataUrl =
+        typeof fileValue === 'object' ? fileValue?.dataUrl : undefined
       return (
         <div className="space-y-1">
           <Label className="text-[11px] text-muted-foreground">
@@ -168,27 +175,53 @@ export function PropertyControl({
             type="file"
             accept="image/*"
             className="hidden"
-            onChange={(e) => onChange(e.target.files?.[0]?.name ?? '')}
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              e.target.value = ''
+              if (!file) return
+              const reader = new FileReader()
+              reader.onload = () => {
+                onChange({ name: file.name, dataUrl: reader.result as string })
+              }
+              reader.readAsDataURL(file)
+            }}
           />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className={cn(
-              'nodrag flex h-16 w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-border text-[10px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground',
-            )}
-          >
-            {fileName ? (
-              <>
-                <ImagePlus className="size-4" />
-                <span className="max-w-full truncate px-2">{fileName}</span>
-              </>
-            ) : (
-              <>
-                <Upload className="size-4" />
-                <span>Drop image or click to upload</span>
-              </>
-            )}
-          </button>
+          {dataUrl ? (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="nodrag block w-full overflow-hidden rounded-md border border-border"
+            >
+              <img
+                src={dataUrl}
+                alt={fileName}
+                className="h-24 w-full object-cover"
+              />
+              <span className="block truncate border-t border-border bg-muted/40 px-2 py-1 text-[10px] text-muted-foreground">
+                {fileName}
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className={cn(
+                'nodrag flex h-16 w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-border text-[10px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground',
+              )}
+            >
+              {fileName ? (
+                <>
+                  <ImagePlus className="size-4" />
+                  <span className="max-w-full truncate px-2">{fileName}</span>
+                </>
+              ) : (
+                <>
+                  <Upload className="size-4" />
+                  <span>Drop image or click to upload</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
       )
     }

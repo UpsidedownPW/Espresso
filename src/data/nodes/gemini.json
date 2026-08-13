@@ -2,24 +2,29 @@
   "id": "gemini",
   "category": "Language Models",
   "name": "Gemini",
-  "description": "Generate text with a Google Gemini language model.",
+  "description": "Generate text or images with a Google Gemini language model.",
   "icon": "sparkles",
   "color": "blue",
-  "tags": ["llm", "google", "text", "chat"],
+  "tags": ["llm", "google", "text", "chat", "image"],
   "inputs": [
     { "name": "Prompt", "type": "prompt" },
-    { "name": "System Prompt", "type": "prompt" }
+    { "name": "System Prompt", "type": "prompt" },
+    { "name": "Reference Image", "type": "image" }
   ],
-  "outputs": [{ "name": "Text", "type": "text" }],
+  "outputs": [
+    { "name": "Text", "type": "text" },
+    { "name": "Image", "type": "image" }
+  ],
   "properties": [
     {
       "key": "model",
       "type": "dropdown",
       "label": "Model",
-      "defaultValue": "gemini-3-pro",
+      "defaultValue": "gemini-flash-latest",
       "options": [
-        { "label": "Gemini 3 Pro", "value": "gemini-3-pro" },
-        { "label": "Gemini 3 Flash", "value": "gemini-3-flash" }
+        { "label": "Gemini Pro (latest)", "value": "gemini-pro-latest" },
+        { "label": "Gemini Flash (latest)", "value": "gemini-flash-latest" },
+        { "label": "Gemini 3 Pro Image (Nano Banana)", "value": "gemini-3-pro-image" }
       ]
     },
     {

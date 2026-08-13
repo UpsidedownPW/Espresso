@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Project Is
 
-A production-quality frontend for a node-based AI workflow builder (think Grasshopper, ComfyUI, Blender Geometry Nodes, Unreal Blueprints). Per `Spec.md`, Phase 1 is **UI only**: no execution engine, no API calls, no workflow processing, no auth, and no persistence beyond Local Storage. `Spec.md` is the authoritative detailed spec (layout, panels, node/port types, keyboard shortcuts, context menus, JSON schemas) — read it directly for anything not covered below.
+A production-quality frontend for a node-based AI workflow builder (think Grasshopper, ComfyUI, Blender Geometry Nodes, Unreal Blueprints). `Spec.md` was written for an initial UI-only build phase (no execution engine, no API calls, no auth) to keep that build focused; the UI is now built, and work has moved on to connecting real backend/integrations, starting with EvolveLAB Veras. `Spec.md` remains the authoritative reference for layout, panels, node/port types, keyboard shortcuts, context menus, and JSON schemas — read it directly for anything not covered below — but its Phase 1 scope-boundary language no longer applies going forward.
 
 ## Commands
 
@@ -35,12 +35,12 @@ Path alias `@/*` → `src/*` (configured in both `tsconfig.app.json`/`tsconfig.j
 
 **Mock runtime simulation** (`src/lib/mock-runtime.ts`) computes topological layers over the current graph's edges and walks nodes through `queued → running → success/failed` with `setTimeout` chains, writing fake `elapsedMs`/`tokens`/`images` onto node data and pulsing edge `animated` state. It's a standalone module operating on `useWorkflowStore.getState()` (not a store method) so the Toolbar's Run/Stop buttons can call `runMockSimulation()`/`stopMockSimulation()` directly.
 
-**Persistence** (`src/lib/workflow-storage.ts`): a debounced autosave (single slot, `espresso.autosave`) plus named multi-slot saves (`espresso.workflows`) used by the toolbar's Save/Open actions. Both are plain `localStorage`, matching the Phase 1 "no persistence beyond Local Storage" constraint.
+**Persistence** (`src/lib/workflow-storage.ts`): a debounced autosave (single slot, `espresso.autosave`) plus named multi-slot saves (`espresso.workflows`) used by the toolbar's Save/Open actions. Both are plain `localStorage` today; this is a candidate to move to a real backend as integration work proceeds.
 
 **Layout** (`src/components/layout/AppShell.tsx`): Toolbar (top) + resizable panel group (Node Library / Canvas / Inspector) + StatusBar (bottom). Panel collapse is driven by `PanelImperativeHandle` refs (`react-resizable-panels`' `collapse()`/`expand()`), toggled from buttons in the Toolbar rather than inside the panels themselves, since the refs live in `AppShell`.
 
-## Core Constraints (from Spec.md)
+## Core Constraints
 
 - **Entirely data-driven renderer** — see above. No hardcoded node layouts.
-- **Phase 1 scope boundary is strict** — no real execution/API calls/auth. The mock runtime is the only "execution" that exists, and it's explicitly fake (see `mock-runtime.ts`).
-- **Preserve extension points, don't build them** — Next.js, Supabase, WebSockets, a real execution engine, MCP tools, a plugin SDK, and reusable subgraph "clusters" are named future-compatibility targets in `Spec.md`. Don't implement these; don't architect in ways that would block them later.
+- The UI-only scope boundary from the original `Spec.md` Phase 1 plan has been lifted — real execution, API calls, and auth are now in scope, starting with the Veras integration. `mock-runtime.ts` remains as the simulated fallback/demo path, not the ceiling on what's allowed.
+- `Spec.md` still names several future-compatibility targets (Next.js, Supabase, WebSockets, a real execution engine, MCP tools, a plugin SDK, reusable subgraph "clusters") — these are no longer off-limits, but confirm scope with the user before taking on a big one, since they're not yet planned in detail.
