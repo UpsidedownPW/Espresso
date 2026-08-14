@@ -16,7 +16,8 @@ export function InspectorPanel() {
 
   if (selectedNodes.length === 1 && selectedEdges.length === 0) {
     const node = selectedNodes[0]
-    const isDataDriven = node.type === 'dataNode' || node.type === 'veras'
+    const isDataDriven =
+      node.type === 'dataNode' || node.type === 'veras' || node.type === 'imageMarkup'
     title = isDataDriven ? 'Node' : 'Annotation'
     content = isDataDriven ? (
       <NodeInspector node={node} />

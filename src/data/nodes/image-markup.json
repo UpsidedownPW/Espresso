@@ -1,0 +1,15 @@
+{
+  "id": "image-markup",
+  "category": "Image",
+  "name": "Image Markup",
+  "description": "Draw shapes, freehand marks, and callouts on a wired-in image, plus freeform notes for downstream AI nodes.",
+  "icon": "pen-line",
+  "color": "orange",
+  "tags": ["image", "markup", "annotate", "drawing"],
+  "inputs": [{ "name": "Image", "type": "image" }],
+  "outputs": [
+    { "name": "Image", "type": "image" },
+    { "name": "Notes", "type": "text" }
+  ],
+  "properties": []
+}

@@ -56,6 +56,14 @@ export function resolveWiredImage(
       continue
     }
 
+    if (source.type === 'imageMarkup') {
+      const markup = (source.data as WorkflowNodeData).markupAnnotatedImage
+      if (typeof markup === 'string' && markup) {
+        return { name: 'Markup image', dataUrl: markup }
+      }
+      continue
+    }
+
     if (!isDataNode(source)) continue
 
     const data = source.data as WorkflowNodeData
@@ -95,7 +103,15 @@ export function resolveWiredText(
 ): string | null {
   for (const edge of candidateEdges(nodeId, portName, edges)) {
     const source = nodes.find((n) => n.id === edge.source)
-    if (!source || !isDataNode(source)) continue
+    if (!source) continue
+
+    if (source.type === 'imageMarkup') {
+      const notes = (source.data as WorkflowNodeData).markupNotes
+      if (typeof notes === 'string' && notes.trim()) return notes
+      continue
+    }
+
+    if (!isDataNode(source)) continue
 
     const data = source.data as WorkflowNodeData
 

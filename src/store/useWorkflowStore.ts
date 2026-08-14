@@ -159,7 +159,12 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
     get().commit()
     const sourceNode = get().nodes.find((n) => n.id === connection.source)
     let portType: string | undefined
-    if (sourceNode && (sourceNode.type === 'dataNode' || sourceNode.type === 'veras')) {
+    if (
+      sourceNode &&
+      (sourceNode.type === 'dataNode' ||
+        sourceNode.type === 'veras' ||
+        sourceNode.type === 'imageMarkup')
+    ) {
       const def = getNodeDefinition(
         (sourceNode.data as WorkflowNodeData).definitionId,
       )
@@ -186,8 +191,15 @@ export const useWorkflowStore = create<WorkflowState>()((set, get) => ({
     const id = `node-${crypto.randomUUID()}`
     // Veras needs a real browser-integration renderer (embedded iframe +
     // postMessage), not the generic property-driven DataNode — same reason
-    // comment/stickyNote/group get their own node types.
-    const type = def.id === 'veras' ? 'veras' : 'dataNode'
+    // comment/stickyNote/group get their own node types. Image Markup needs
+    // its own type for the same reason: a large custom drawing surface, not
+    // a form of PropertyControls.
+    const type =
+      def.id === 'veras'
+        ? 'veras'
+        : def.id === 'image-markup'
+          ? 'imageMarkup'
+          : 'dataNode'
     const node: FlowNode = {
       id,
       type,

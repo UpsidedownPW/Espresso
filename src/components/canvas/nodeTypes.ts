@@ -4,6 +4,7 @@ import { CommentNode } from './CommentNode'
 import { StickyNoteNode } from './StickyNoteNode'
 import { GroupNode } from './GroupNode'
 import { VerasNode } from './VerasNode'
+import { ImageMarkupNode } from './ImageMarkupNode'
 
 export const nodeTypes: NodeTypes = {
   dataNode: DataNode,
@@ -11,4 +12,5 @@ export const nodeTypes: NodeTypes = {
   stickyNote: StickyNoteNode,
   group: GroupNode,
   veras: VerasNode,
+  imageMarkup: ImageMarkupNode,
 }

@@ -33,6 +33,7 @@ import {
   Database,
   Users,
   Plug,
+  PenLine,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -70,6 +71,7 @@ export const ICON_REGISTRY: Record<string, LucideIcon> = {
   database: Database,
   users: Users,
   plug: Plug,
+  'pen-line': PenLine,
 }
 
 export function getIcon(name: string | undefined): LucideIcon {
