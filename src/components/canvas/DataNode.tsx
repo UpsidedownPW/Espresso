@@ -1,7 +1,7 @@
 import { memo, useState } from 'react'
 import { motion } from 'framer-motion'
 import type { NodeProps } from '@xyflow/react'
-import { ChevronDown, ChevronUp, Ban, Clock, Hash, Image as ImageIcon, Maximize2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, Ban, Clock, Columns2, Hash, Image as ImageIcon, Maximize2 } from 'lucide-react'
 import { useWorkflowStore } from '@/store/useWorkflowStore'
 import { getNodeDefinition } from '@/data/node-registry'
 import { getNodeColor } from '@/lib/node-colors'
@@ -15,6 +15,7 @@ import { AudioSpeakControl } from './AudioSpeakControl'
 import { GeminiRunner } from './GeminiRunner'
 import { TextLlmRunner } from './TextLlmRunner'
 import { GptImageRunner } from './GptImageRunner'
+import { ImageCompareViewer } from './ImageCompareViewer'
 import type { WorkflowNodeData } from '@/types/workflow'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
@@ -34,6 +35,10 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
   const [expandedPort, setExpandedPort] = useState<string | null>(null)
   const [previewPos, setPreviewPos] = useState({ x: 0, y: 0 })
   const [previewSize, setPreviewSize] = useState(DEFAULT_PREVIEW_SIZE)
+
+  const [compareOpen, setCompareOpen] = useState(false)
+  const [comparePos, setComparePos] = useState({ x: 0, y: 0 })
+  const [compareSize, setCompareSize] = useState(DEFAULT_PREVIEW_SIZE)
 
   const def = getNodeDefinition(d.definitionId)
   if (!def) {
@@ -80,6 +85,18 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
   }
 
   const expandedImage = imagePreviews.find((p) => p.port.name === expandedPort)?.image
+
+  // Real slider/side-by-side compare viewer — see ImageCompareViewer.
+  const isImageCompare = def.id === 'image-compare'
+  const compareImageA = imagePreviews.find((p) => p.port.name === 'Image A')?.image ?? null
+  const compareImageB = imagePreviews.find((p) => p.port.name === 'Image B')?.image ?? null
+  const compareMode = typeof d.values?.mode === 'string' ? d.values.mode : 'slider'
+
+  function openCompare() {
+    setCompareSize(DEFAULT_PREVIEW_SIZE)
+    setComparePos({ x: Math.max(40, window.innerWidth / 2 - DEFAULT_PREVIEW_SIZE.width / 2), y: 60 })
+    setCompareOpen(true)
+  }
 
   const color = getNodeColor(d.color ?? def.color)
   const Icon = getIcon(d.icon ?? def.icon)
@@ -195,6 +212,21 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
             </div>
           )}
 
+          {/* Open the real slider/side-by-side compare viewer */}
+          {isImageCompare && (
+            <div className="px-3 pb-2.5">
+              <button
+                type="button"
+                disabled={!compareImageA || !compareImageB}
+                onClick={openCompare}
+                className="nodrag flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-muted/40 px-2 py-1.5 text-[11px] font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Columns2 className="size-3" />
+                {compareImageA && compareImageB ? 'Open Compare' : 'Wire both images to compare'}
+              </button>
+            </div>
+          )}
+
           {/* Live previews for wired text/prompt inputs */}
           {textPreviews.length > 0 && (
             <div className="space-y-1 px-3 py-2.5">
@@ -301,6 +333,20 @@ function DataNodeComponent({ id, data, selected }: NodeProps) {
             className="max-h-full max-w-full object-contain"
           />
         </div>
+      </FloatingPanel>
+    )}
+    {compareOpen && compareImageA && compareImageB && (
+      <FloatingPanel
+        title="Compare"
+        position={comparePos}
+        size={compareSize}
+        onPositionChange={setComparePos}
+        onSizeChange={setCompareSize}
+        onClose={() => setCompareOpen(false)}
+        minWidth={360}
+        minHeight={280}
+      >
+        <ImageCompareViewer imageA={compareImageA} imageB={compareImageB} mode={compareMode} />
       </FloatingPanel>
     )}
     </>
