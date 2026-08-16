@@ -19,7 +19,6 @@ import {
   Square,
   ListOrdered,
   History,
-  Coffee,
   PanelLeft,
   PanelRight,
 } from 'lucide-react'
@@ -28,6 +27,7 @@ import { Input } from '@/components/ui/input'
 import { ToolbarButton } from './ToolbarButton'
 import { OpenWorkflowDialog } from './OpenWorkflowDialog'
 import { ApiKeysPopover } from './ApiKeysPopover'
+import { EspressoMark } from './EspressoMark'
 import { useWorkflowStore } from '@/store/useWorkflowStore'
 import { useUIStore } from '@/store/useUIStore'
 import { saveWorkflowToStorage } from '@/lib/workflow-storage'
@@ -148,7 +148,7 @@ export function Toolbar({
       />
       <Separator orientation="vertical" className="mx-1 h-6" />
       <div className="mr-2 flex items-center gap-1.5 pr-2">
-        <Coffee className="size-4 text-primary" />
+        <EspressoMark className="size-5" />
         <Input
           value={workflowName}
           onChange={(e) => setWorkflowName(e.target.value)}
