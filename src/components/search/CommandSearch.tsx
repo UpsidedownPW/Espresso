@@ -12,6 +12,22 @@ import { NODE_DEFINITIONS, NODE_CATEGORIES } from '@/data/node-registry'
 import { getIcon } from '@/lib/icon-registry'
 import { getNodeColor } from '@/lib/node-colors'
 
+// Ranks a node's name above its tags/description so an exact or
+// prefix match on the name always outranks a coincidental fuzzy hit
+// buried in a long (and, for the HUB placeholders, largely repeated)
+// description.
+function scoreNode(value: string, search: string, keywords?: string[]) {
+  const q = search.toLowerCase().trim()
+  if (!q) return 1
+  const name = value.toLowerCase()
+  if (name === q) return 1
+  if (name.startsWith(q)) return 0.9
+  if (name.includes(q)) return 0.7
+  if (keywords?.some((k) => k.toLowerCase() === q)) return 0.6
+  if (keywords?.some((k) => k.toLowerCase().includes(q))) return 0.5
+  return 0
+}
+
 export function CommandSearch() {
   const open = useUIStore((s) => s.commandPaletteOpen)
   const setOpen = useUIStore((s) => s.setCommandPaletteOpen)
@@ -42,6 +58,7 @@ export function CommandSearch() {
       }}
       title="Search Nodes"
       description="Search nodes by name, description, or tag"
+      filter={scoreNode}
     >
       <CommandInput placeholder="Search nodes..." />
       <CommandList>
@@ -57,7 +74,11 @@ export function CommandSearch() {
                 return (
                   <CommandItem
                     key={def.id}
-                    value={`${def.name} ${def.description} ${def.tags?.join(' ') ?? ''}`}
+                    value={def.name}
+                    keywords={[
+                      def.description,
+                      ...(def.tags ?? []),
+                    ]}
                     onSelect={() => handleSelect(def.id)}
                   >
                     <Icon className="size-4" style={{ color }} />
